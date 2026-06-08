@@ -1,0 +1,76 @@
+#include <iostream>
+using namespace std;
+
+void runCalculator() {
+    cout << " Mini Calculator " << endl;
+    cout << "-----------------" << endl;
+
+    int firstNumber, secondNumber;
+    char operation;
+
+    while (true) {
+        cout << "\nSelect an Operation:" << endl;
+        cout << "+ : Addition" << endl;
+        cout << "- : Subtraction" << endl;
+        cout << "* : Multiplication" << endl;
+        cout << "/ : Division" << endl;
+        cout << "% : Modulus" << endl;
+        cout << "E : Exit" << endl;
+        cout << "Enter your choice: ";
+        cin >> operation;
+
+        cout << endl;
+
+        switch (operation) {
+            case '+':
+                cout << "Enter two numbers: ";
+                cin >> firstNumber >> secondNumber;
+                cout << "Result = " << firstNumber + secondNumber << endl;
+                break;
+
+            case '-':
+                cout << "Enter two numbers: ";
+                cin >> firstNumber >> secondNumber;
+                cout << "Result = " << firstNumber - secondNumber << endl;
+                break;
+
+            case '*':
+                cout << "Enter two numbers: ";
+                cin >> firstNumber >> secondNumber;
+                cout << "Result = " << firstNumber * secondNumber << endl;
+                break;
+
+            case '%':
+                cout << "Enter two numbers: ";
+                cin >> firstNumber >> secondNumber;
+                cout << "Result = " << firstNumber % secondNumber << endl;
+                break;
+
+            case '/': {
+                float firstNumber, secondNumber;
+                cout << "Enter two numbers: ";
+                cin >> firstNumber >> secondNumber;
+
+                if (secondNumber == 0) {
+                    cout << "Error: Division by zero is not allowed." << endl;
+                } else {
+                    cout << "Result = " << firstNumber / secondNumber << endl;
+                }
+                break;
+            }
+
+            case 'E':
+            case 'e':
+                cout << "Thank you for using the calculator!" << endl;
+                return;
+
+            default:
+                cout << "Invalid choice. Please try again." << endl;
+        }
+    }
+}
+
+int main() {
+    runCalculator();
+    return 0;
+}
